@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sperduto Landscaping - Expert Outdoor Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Roboto', sans-serif; }
+        
+        .orange-gradient {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 50%, #FFA726 100%);
+        }
+        
+        .green-gradient {
+            background: linear-gradient(135deg, #2E7D32 0%, #388E3C 50%, #4CAF50 100%);
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(76, 175, 80, 0.1) 0%, transparent 50%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+        
+        .pulse-orange {
+            animation: pulseOrange 2s infinite;
+        }
+        
+        @keyframes pulseOrange {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 53, 0); }
+        }
+        
+        .zigzag-border {
+            position: relative;
+        }
+        
+        .zigzag-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(45deg, transparent 33.333%, #FF6B35 33.333%, #FF6B35 66.667%, transparent 66.667%),
+                        linear-gradient(-45deg, transparent 33.333%, #4CAF50 33.333%, #4CAF50 66.667%, transparent 66.667%);
+            background-size: 20px 40px;
+        }
+        
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .service-icon:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-black shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 orange-gradient rounded-full flex items-center justify-center">
+                        <span class="text-2xl">🌱</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">SPERDUTO</h1>
+                        <p class="text-orange-400 text-sm font-medium">LANDSCAPING</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-white hover:text-orange-400 font-medium transition duration-300">Home</a>
+                    <a href="#services" class="text-white hover:text-orange-400 font-medium transition duration-300">Services</a>
+                    <a href="#projects" class="text-white hover:text-orange-400 font-medium transition duration-300">Projects</a>
+                    <a href="#about" class="text-white hover:text-orange-400 font-medium transition duration-300">About</a>
+                    <a href="#contact" class="text-white hover:text-orange-400 font-medium transition duration-300">Contact</a>
+                </nav>
+                
+                <button onclick="scrollToSection('contact')" class="orange-gradient text-white px-6 py-2 rounded-full font-semibold hover:shadow-lg transition duration-300">
+                    Get Quote
+                </button>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-900">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-white hover:text-orange-400">Home</a>
+                <a href="#services" class="block px-3 py-2 text-white hover:text-orange-400">Services</a>
+                <a href="#projects" class="block px-3 py-2 text-white hover:text-orange-400">Projects</a>
+                <a href="#about" class="block px-3 py-2 text-white hover:text-orange-400">About</a>
+                <a href="#contact" class="block px-3 py-2 text-white hover:text-orange-400">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-black hero-pattern min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black opacity-90"></div>
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 orange-gradient rounded-full opacity-20 animate-bounce"></div>
+        <div class="absolute bottom-20 right-10 w-24 h-24 green-gradient rounded-full opacity-20 animate-pulse"></div>
+        <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-orange-500 rounded-full opacity-10 animate-ping"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                        Transform Your
+                        <span class="text-orange-400 text-glow">Outdoor</span>
+                        <span class="text-green-400">Paradise</span>
+                    </h1>
+                    <p class="text-xl lg:text-2xl text-gray-300 mb-8 leading-relaxed">
+                        Professional landscaping services that bring your vision to life. 
+                        From design to maintenance, we create stunning outdoor spaces.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                        <button onclick="scrollToSection('contact')" class="orange-gradient text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                            Start Your Project
+                        </button>
+                        <button onclick="scrollToSection('services')" class="border-2 border-green-400 text-green-400 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-400 hover:text-black transition duration-300">
+                            Our Services
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-400 mb-2">12+</div>
+                            <div class="text-gray-400 text-sm">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-400 mb-2">300+</div>
+                            <div class="text-gray-400 text-sm">Happy Clients</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-400 mb-2">24/7</div>
+                            <div class="text-gray-400 text-sm">Support</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-3xl p-8 border border-white border-opacity-20">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 orange-gradient rounded-full flex items-center justify-center mx-auto mb-4 pulse-orange">
+                                <span class="text-3xl">📞</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Free Consultation</h3>
+                            <p class="text-gray-300">Get expert advice for your landscape project</p>
+                        </div>
+                        
+                        <form class="space-y-4" onsubmit="handleQuickQuote(event)">
+                            <input type="text" placeholder="Your Name" class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-400" required>
+                            <input type="tel" placeholder="Phone Number" class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-400" required>
+                            <select class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-orange-400">
+                                <option value="" class="text-gray-800">Select Service</option>
+                                <option value="design" class="text-gray-800">Landscape Design</option>
+                                <option value="maintenance" class="text-gray-800">Lawn Maintenance</option>
+                                <option value="installation" class="text-gray-800">Plant Installation</option>
+                                <option value="hardscape" class="text-gray-800">Hardscaping</option>
+                            </select>
+                            <button type="submit" class="w-full green-gradient text-white py-3 rounded-lg font-bold hover:shadow-lg transition duration-300">
+                                Get Free Quote
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white zigzag-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-black mb-6">Our Expert Services</h2>
+                <div class="w-32 h-1 orange-gradient mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Comprehensive landscaping solutions tailored to your needs and budget
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 border-l-4 border-orange-500 shadow-lg">
+                    <div class="service-icon w-16 h-16 orange-gradient rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-4">Landscape Design</h3>
+                    <p class="text-gray-600 mb-6">Custom landscape designs that reflect your style and enhance your property's beauty.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• 3D Design Renderings</li>
+                        <li>• Plant Selection & Placement</li>
+                        <li>• Seasonal Color Planning</li>
+                        <li>• Sustainable Solutions</li>
+                    </ul>
+                    <div class="text-2xl font-bold text-orange-500">Starting at $299</div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 border-l-4 border-green-500 shadow-lg">
+                    <div class="service-icon w-16 h-16 green-gradient rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732L14.146 12.8l-1.179 4.456a1 1 0 01-1.934 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732L9.854 7.2l1.179-4.456A1 1 0 0112 2z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-4">Lawn Maintenance</h3>
+                    <p class="text-gray-600 mb-6">Keep your lawn healthy and beautiful year-round with our professional maintenance services.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• Weekly Mowing & Edging</li>
+                        <li>• Fertilization Programs</li>
+                        <li>• Weed & Pest Control</li>
+                        <li>• Seasonal Cleanup</li>
+                    </ul>
+                    <div class="text-2xl font-bold text-green-500">Starting at $89/month</div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 border-l-4 border-orange-500 shadow-lg">
+                    <div class="service-icon w-16 h-16 orange-gradient rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15 13.586V12a1 1 0 011-1z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-4">Hardscaping</h3>
+                    <p class="text-gray-600 mb-6">Transform your outdoor space with beautiful patios, walkways, and retaining walls.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• Patio Installation</li>
+                        <li>• Walkway Construction</li>
+                        <li>• Retaining Walls</li>
+                        <li>• Fire Pits & Features</li>
+                    </ul>
+                    <div class="text-2xl font-bold text-orange-500">Custom Pricing</div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 border-l-4 border-green-500 shadow-lg">
+                    <div class="service-icon w-16 h-16 green-gradient rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 2a2 2 0 00-2 2v11a3 3 0 106 0V4a2 2 0 00-2-2H4zm1 14a1 1 0 100-2 1 1 0 000 2zm5-1.757l4.9-4.9a2 2 0 000-2.828L13.485 5.1a2 2 0 00-2.828 0L10 5.757v8.486zM16 18H9.071l6-6H16a2 2 0 012 2v2a2 2 0 01-2 2z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-4">Plant Installation</h3>
+                    <p class="text-gray-600 mb-6">Professional planting services with carefully selected plants for your climate and soil.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• Tree & Shrub Planting</li>
+                        <li>• Flower Bed Creation</li>
+                        <li>• Native Plant Gardens</li>
+                        <li>• Soil Preparation</li>
+                    </ul>
+                    <div class="text-2xl font-bold text-green-500">Starting at $199</div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 border-l-4 border-orange-500 shadow-lg">
+                    <div class="service-icon w-16 h-16 orange-gradient rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-4">Irrigation Systems</h3>
+                    <p class="text-gray-600 mb-6">Efficient watering solutions to keep your landscape healthy while conserving water.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• Sprinkler System Installation</li>
+                        <li>• Drip Irrigation</li>
+                        <li>• Smart Controllers</li>
+                        <li>• System Repairs</li>
+                    </ul>
+                    <div class="text-2xl font-bold text-orange-500">Starting at $799</div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-8 border-l-4 border-green-500 shadow-lg">
+                    <div class="service-icon w-16 h-16 green-gradient rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-black mb-4">Tree Services</h3>
+                    <p class="text-gray-600 mb-6">Complete tree care from pruning to removal, keeping your trees healthy and safe.</p>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li>• Tree Pruning & Trimming</li>
+                        <li>• Tree Removal</li>
+                        <li>• Stump Grinding</li>
+                        <li>• Emergency Services</li>
+                    </ul>
+                    <div class="text-2xl font-bold text-green-500">Starting at $149</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Recent Projects</h2>
+                <div class="w-32 h-1 green-gradient mx-auto mb-6"></div>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    See how we've transformed outdoor spaces for our satisfied clients
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 p-8 hover:scale-105 transition duration-500">
+                    <div class="text-6xl mb-4">🏡</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Residential Garden Makeover</h3>
+                    <p class="text-orange-100 mb-4">Complete backyard transformation with native plants and modern hardscaping</p>
+                    <div class="text-orange-200 font-semibold">Project Value: $15,000</div>
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-white bg-opacity-20 rounded-full"></div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-green-500 to-teal-600 p-8 hover:scale-105 transition duration-500">
+                    <div class="text-6xl mb-4">🏢</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Commercial Landscape</h3>
+                    <p class="text-green-100 mb-4">Professional office complex landscaping with sustainable irrigation system</p>
+                    <div class="text-green-200 font-semibold">Project Value: $45,000</div>
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-white bg-opacity-20 rounded-full"></div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-600 to-yellow-600 p-8 hover:scale-105 transition duration-500">
+                    <div class="text-6xl mb-4">🌊</div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Luxury Pool Landscape</h3>
+                    <p class="text-orange-100 mb-4">Elegant poolside landscaping with tropical plants and stone features</p>
+                    <div class="text-orange-200 font-semibold">Project Value: $28,000</div>
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-white bg-opacity-20 rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-black mb-8">About Sperduto Landscaping</h2>
+                    <div class="w-32 h-1 orange-gradient mb-8"></div>
+                    <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+                        <p>
+                            Founded in 2012, Sperduto Landscaping has been transforming outdoor spaces across the region 
+                            with innovative designs and exceptional craftsmanship.
+                        </p>
+                        <p>
+                            Our team of certified landscapers combines creativity with technical expertise to deliver 
+                            results that exceed expectations. We pride ourselves on sustainable practices and using 
+                            eco-friendly solutions whenever possible.
+                        </p>
+                        <p>
+                            From small residential gardens to large commercial projects, we approach every job with 
+                            the same level of dedication and attention to detail.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-12 grid grid-cols-2 gap-8">
+                        <div class="text-center p-6 bg-white rounded-xl shadow-lg">
+                            <div class="text-3xl font-bold text-orange-500 mb-2">12+</div>
+                            <div class="text-gray-600 font-medium">Years in Business</div>
+                        </div>
+                        <div class="text-center p-6 bg-white rounded-xl shadow-lg">
+                            <div class="text-3xl font-bold text-green-500 mb-2">300+</div>
+                            <div class="text-gray-600 font-medium">Projects Completed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="bg-black rounded-2xl p-8 text-white">
+                        <div class="w-16 h-16 orange-gradient rounded-full flex items-center justify-center mb-6">
+                            <span class="text-2xl">🏆</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Our Mission</h3>
+                        <p class="text-gray-300 mb-6">
+                            To create beautiful, sustainable outdoor environments that enhance property values 
+                            and improve quality of life for our clients.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-300">
+                                <span class="text-orange-400 mr-3">✓</span> Licensed & Insured
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <span class="text-green-400 mr-3">✓</span> Eco-Friendly Practices
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <span class="text-orange-400 mr-3">✓</span> 100% Satisfaction Guarantee
+                            </li>
+                            <li class="flex items-center text-gray-300">
+                                <span class="text-green-400 mr-3">✓</span> Free Estimates
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-orange-500">
+                        <h4 class="text-xl font-bold text-black mb-4">Why Choose Us?</h4>
+                        <ul class="space-y-3 text-gray-700">
+                            <li>• Certified landscape professionals</li>
+                            <li>• Custom designs for every budget</li>
+                            <li>• Quality materials and plants</li>
+                            <li>• Ongoing maintenance services</li>
+                            <li>• Emergency response available</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-black mb-6">Get Your Free Estimate</h2>
+                <div class="w-32 h-1 green-gradient mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ready to transform your outdoor space? Contact us today for a free consultation and estimate.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Form -->
+                <div class="bg-gray-50 rounded-2xl p-10 shadow-lg">
+                    <h3 class="text-3xl font-bold text-black mb-8">Send Us a Message</h3>
+                    
+                    <div class="bg-orange-100 border border-orange-300 rounded-lg p-4 mb-8">
+                        <p class="text-orange-800 text-sm">
+                            <strong>Demo Form:</strong> This is a sample contact form. In a real website, this would connect directly to Sperduto Landscaping.
+                        </p>
+                    </div>
+
+                    <form class="space-y-6" onsubmit="handleContactForm(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Service Needed</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent">
+                                <option>Landscape Design</option>
+                                <option>Lawn Maintenance</option>
+                                <option>Plant Installation</option>
+                                <option>Hardscaping</option>
+                                <option>Irrigation Systems</option>
+                                <option>Tree Services</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Project Details</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-400 focus:border-transparent" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full orange-gradient text-white py-4 rounded-lg font-bold text-lg hover:shadow-lg transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="bg-black rounded-2xl p-10 text-white">
+                        <h3 class="text-3xl font-bold mb-8">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 orange-gradient rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-orange-400">Phone</h4>
+                                    <p class="text-gray-300">(555) 987-6543</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 green-gradient rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-green-400">Email</h4>
+                                    <p class="text-gray-300">info@sperdutolandscaping.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 orange-gradient rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-orange-400">Service Area</h4>
+                                    <p class="text-gray-300">50-mile radius from downtown</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 green-gradient rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-green-400">Hours</h4>
+                                    <p class="text-gray-300">Mon-Fri: 7AM-6PM<br>Sat: 8AM-4PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-orange-500 to-red-500 rounded-2xl p-8 text-white text-center">
+                        <div class="text-4xl mb-4">🚨</div>
+                        <h4 class="text-2xl font-bold mb-4">Emergency Services</h4>
+                        <p class="text-orange-100 mb-6">24/7 storm damage cleanup and emergency tree removal</p>
+                        <button class="bg-white text-red-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition duration-300">
+                            Emergency: (555) 911-TREE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 orange-gradient rounded-full flex items-center justify-center">
+                            <span class="text-xl">🌱</span>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold">SPERDUTO</div>
+                            <div class="text-orange-400 text-sm">LANDSCAPING</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Professional landscaping services that transform your outdoor space into a beautiful, functional environment.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-orange-400">Services</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition duration-300">Landscape Design</a></li>
+                        <li><a href="#services" class="hover:text-white transition duration-300">Lawn Maintenance</a></li>
+                        <li><a href="#services" class="hover:text-white transition duration-300">Hardscaping</a></li>
+                        <li><a href="#services" class="hover:text-white transition duration-300">Tree Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-green-400">Company</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition duration-300">About Us</a></li>
+                        <li><a href="#projects" class="hover:text-white transition duration-300">Projects</a></li>
+                        <li><a href="#contact" class="hover:text-white transition duration-300">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Reviews</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-orange-400">Contact</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <p>(555) 987-6543</p>
+                        <p>info@sperdutolandscaping.com</p>
+                        <p>Licensed & Insured</p>
+                        <div class="flex space-x-4 mt-6">
+                            <button class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center hover:bg-orange-700 transition duration-300">📘</button>
+                            <button class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition duration-300">📷</button>
+                            <button class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center hover:bg-orange-700 transition duration-300">🐦</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Sperduto Landscaping. All rights reserved. | Licensed & Insured Professional Landscapers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            const navHeight = 80;
+            const elementPosition = element.offsetTop - navHeight;
+            
+            window.scrollTo({
+                top: elementPosition,
+                behavior: 'smooth'
+            });
+        }
+
+        // Add click handlers to all navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1);
+                scrollToSection(sectionId);
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Quick quote form handler
+        function handleQuickQuote(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const successMessage = document.createElement('div');
+            successMessage.className = 'bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mt-4 text-center';
+            successMessage.innerHTML = `
+                <strong>Success!</strong> We'll contact you within 2 hours to schedule your free consultation!
+            `;
+            
+            form.appendChild(successMessage);
+            form.reset();
+            
+            setTimeout(() => {
+                successMessage.remove();
+            }, 5000);
+        }
+
+        // Contact form handler
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const successMessage = document.createElement('div');
+            successMessage.className = 'bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-lg mt-6 text-center';
+            successMessage.innerHTML = `
+                <strong>Thank you!</strong> Your message has been sent successfully. We'll get back to you within 24 hours with your free estimate!
+            `;
+            
+            form.appendChild(successMessage);
+            form.reset();
+            
+            setTimeout(() => {
+                successMessage.remove();
+            }, 6000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b8db3f10806b6a',t:'MTc1NzI3NTg5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
